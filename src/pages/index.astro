@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import C24e7ea from '../components/shared/C24e7ea.tsx';
+import I1efc8b from '../components/shared/I1efc8b.tsx';
+import N0aaee from '../components/shared/N0aaee.tsx';
+import Qf1acd from '../components/shared/Qf1acd.tsx';
+import Cd220f from '../components/shared/Cd220f.tsx';
+const schemaData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://webhostingcanadareviews.com/#website",
+      "url": "https://webhostingcanadareviews.com",
+      "name": "Web hosting canada reviews",
+      "description": "We do web hosting reviews in canada",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://webhostingcanadareviews.com/#organization",
+      "name": "Web hosting canada reviews",
+      "url": "https://webhostingcanadareviews.com",
+      "description": "We do web hosting reviews in canada"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://webhostingcanadareviews.com#webpage",
+      "url": "https://webhostingcanadareviews.com",
+      "name": "Web Hosting Canada Reviews | Top Hosting Guides",
+      "description": "Discover honest web hosting reviews in Canada. Compare plans, features, and pricing for Canadian websites. Find the best hosting providers for your needs.",
+      "isPartOf": {
+        "@id": "https://webhostingcanadareviews.com/#website"
+      },
+      "about": {
+        "@id": "https://webhostingcanadareviews.com/#organization"
+      },
+      "inLanguage": "en-US"
+    }
+  ]
+};
+
+---
+
+<Layout
+  
+  title="Web Hosting Canada Reviews | Top Hosting Guides"
+  description="Discover honest web hosting reviews in Canada. Compare plans, features, and pricing for Canadian websites. Find the best hosting providers for your needs."
+  keywords={["web hosting Canada", "Canadian hosting reviews", "best web hosts Canada", "hosting providers Canada"]}
+  ogTitle="Web Hosting Canada Reviews - Honest Hosting Guides"
+  ogDescription="Get trusted web hosting reviews tailored for Canada. Explore top providers, deals, and expert insights to choose the perfect host for your site."
+  ogImage="https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/ea21c238-b585-46de-384c-14199b3af600/public"
+  canonical="https://webhostingcanadareviews.com/"
+  schema={schemaData}
+>
+  <C24e7ea client:load currentPath="/" activeLinkStyle="underline" transition:persist="nav" />
+  <I1efc8b client:load />
+  <N0aaee client:load />
+  <Qf1acd client:load />
+  <Cd220f client:load transition:persist="footer" />
+</Layout>

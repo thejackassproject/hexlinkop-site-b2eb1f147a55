@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import C24e7ea from '../components/shared/C24e7ea.tsx';
+import M924059 from '../components/shared/M924059.tsx';
+import A1435c5 from '../components/shared/A1435c5.tsx';
+import Cd220f from '../components/shared/Cd220f.tsx';
+const schemaData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://webhostingcanadareviews.com/#website",
+      "url": "https://webhostingcanadareviews.com",
+      "name": "Web hosting canada reviews",
+      "description": "We do web hosting reviews in canada",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://webhostingcanadareviews.com/#organization",
+      "name": "Web hosting canada reviews",
+      "url": "https://webhostingcanadareviews.com",
+      "description": "We do web hosting reviews in canada"
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://webhostingcanadareviews.com/about#webpage",
+      "url": "https://webhostingcanadareviews.com/about",
+      "name": "About Web Hosting Canada Reviews | Our Expertise",
+      "description": "Learn about Web Hosting Canada Reviews: Canada's leading source for unbiased hosting reviews. Our team provides in-depth analysis and expert recommendations.",
+      "isPartOf": {
+        "@id": "https://webhostingcanadareviews.com/#website"
+      },
+      "about": {
+        "@id": "https://webhostingcanadareviews.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://webhostingcanadareviews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About Us",
+          "item": "https://webhostingcanadareviews.com/about"
+        }
+      ]
+    }
+  ]
+};
+
+---
+
+<Layout
+  
+  title="About Web Hosting Canada Reviews | Our Expertise"
+  description="Learn about Web Hosting Canada Reviews: Canada\'s leading source for unbiased hosting reviews. Our team provides in-depth analysis and expert recommendations."
+  keywords={["about hosting reviews Canada", "Canadian hosting experts", "web hosting review site", "hosting comparison Canada"]}
+  ogTitle="About Us - Web Hosting Canada Reviews"
+  ogDescription="Behind Web Hosting Canada Reviews is a passionate team dedicated to helping Canadians find the best web hosting solutions with honest reviews."
+  ogImage="https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/361619fb-c047-4abb-2146-d5d7ac586400/public"
+  canonical="https://webhostingcanadareviews.com/about"
+  schema={schemaData}
+>
+  <C24e7ea client:load currentPath="/about" activeLinkStyle="underline" transition:persist="nav" />
+  <M924059 client:load />
+  <A1435c5 client:load />
+  <Cd220f client:load transition:persist="footer" />
+</Layout>

@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import C24e7ea from '../components/shared/C24e7ea.tsx';
+import Nab8f19 from '../components/shared/Nab8f19.tsx';
+import Gf6954 from '../components/shared/Gf6954.tsx';
+import Cd220f from '../components/shared/Cd220f.tsx';
+const schemaData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://webhostingcanadareviews.com/#website",
+      "url": "https://webhostingcanadareviews.com",
+      "name": "Web hosting canada reviews",
+      "description": "We do web hosting reviews in canada",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://webhostingcanadareviews.com/#organization",
+      "name": "Web hosting canada reviews",
+      "url": "https://webhostingcanadareviews.com",
+      "description": "We do web hosting reviews in canada"
+    },
+    {
+      "@type": "ContactPage",
+      "@id": "https://webhostingcanadareviews.com/contact#webpage",
+      "url": "https://webhostingcanadareviews.com/contact",
+      "name": "Contact Web Hosting Canada Reviews | Get in Touch",
+      "description": "Reach out to Web Hosting Canada Reviews for questions about hosting providers. Contact our team via email, phone, or form for personalized assistance.",
+      "isPartOf": {
+        "@id": "https://webhostingcanadareviews.com/#website"
+      },
+      "about": {
+        "@id": "https://webhostingcanadareviews.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://webhostingcanadareviews.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact",
+          "item": "https://webhostingcanadareviews.com/contact"
+        }
+      ]
+    }
+  ]
+};
+
+---
+
+<Layout
+  
+  title="Contact Web Hosting Canada Reviews | Get in Touch"
+  description="Reach out to Web Hosting Canada Reviews for questions about hosting providers. Contact our team via email, phone, or form for personalized assistance."
+  keywords={["contact hosting reviews Canada", "Canadian hosting support", "web hosting inquiries", "hosting advice Canada"]}
+  ogTitle="Get in Touch - Web Hosting Canada Reviews"
+  ogDescription="Have questions about web hosting in Canada? Contact Web Hosting Canada Reviews for expert advice and support from our dedicated team."
+  ogImage="https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/ea21c238-b585-46de-384c-14199b3af600/public"
+  canonical="https://webhostingcanadareviews.com/contact"
+  schema={schemaData}
+>
+  <C24e7ea client:load currentPath="/contact" activeLinkStyle="underline" transition:persist="nav" />
+  <Nab8f19 client:load />
+  <Gf6954 client:load />
+  <Cd220f client:load transition:persist="footer" />
+</Layout>

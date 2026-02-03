@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-02-03T13:27:20.526125",
+  "site_id": "site-b2eb1f147a55",
+  "cloudflare_enabled": true,
+  "images": {
+    "pages": [
+      {
+        "id": "ea21c238-b585-46de-384c-14199b3af600",
+        "filename": "canada-servers-lake.jpg",
+        "url": "https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/ea21c238-b585-46de-384c-14199b3af600/public",
+        "category": "pages",
+        "uploaded_at": "2026-02-03T13:25:08.621984",
+        "metadata": {
+          "alt": "Canadian Web Hosting Servers by Lake - Web hosting canada reviews",
+          "placeholder": "IMAGE_PLACEHOLDER:hero-bg",
+          "block": "Hero01",
+          "type": "hero-bg",
+          "folder": "pages",
+          "filename": "canada-servers-lake.jpg"
+        }
+      },
+      {
+        "id": "a199cffd-e29b-4621-1231-23d180b0dc00",
+        "filename": "canadian-sunset-maple-leaf.jpg",
+        "url": "https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/a199cffd-e29b-4621-1231-23d180b0dc00/public",
+        "category": "pages",
+        "uploaded_at": "2026-02-03T13:25:15.680951",
+        "metadata": {
+          "alt": "Canadian Maple Leaf Silhouette at Sunset - Web hosting canada reviews",
+          "placeholder": "IMAGE_PLACEHOLDER:hero-bg",
+          "block": "Hero01",
+          "type": "hero-bg",
+          "folder": "pages",
+          "filename": "canadian-sunset-maple-leaf.jpg"
+        }
+      },
+      {
+        "id": "361619fb-c047-4abb-2146-d5d7ac586400",
+        "filename": "developer-coding-macbook.jpg",
+        "url": "https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/361619fb-c047-4abb-2146-d5d7ac586400/public",
+        "category": "pages",
+        "uploaded_at": "2026-02-03T13:25:24.944492",
+        "metadata": {
+          "alt": "Web Developer Coding on MacBook - Web hosting canada reviews",
+          "placeholder": "IMAGE_PLACEHOLDER:hero-bg",
+          "block": "Hero01",
+          "type": "hero-bg",
+          "folder": "pages",
+          "filename": "developer-coding-macbook.jpg"
+        }
+      }
+    ],
+    "blog": [
+      {
+        "id": "37157a91-6a3f-4836-d606-a03e35273d00",
+        "filename": "author-avatar.jpg",
+        "url": "https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/37157a91-6a3f-4836-d606-a03e35273d00/public",
+        "category": "blog",
+        "uploaded_at": "2026-02-03T13:25:29.886427",
+        "metadata": {
+          "type": "author",
+          "site": "Web hosting canada reviews",
+          "folder": "blog",
+          "filename": "author-avatar.jpg"
+        }
+      },
+      {
+        "id": "3ce1b677-cf78-4e44-5913-d930d21d3500",
+        "filename": "top-5-canadian-web-hosting-providers-2024-speed-security.jpg",
+        "url": "https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/3ce1b677-cf78-4e44-5913-d930d21d3500/public",
+        "category": "blog",
+        "uploaded_at": "2026-02-03T13:27:19.125417Z",
+        "metadata": {
+          "type": "article_cover",
+          "article": "top-5-canadian-web-hosting-providers-2024-speed-security",
+          "folder": "blog"
+        }
+      },
+      {
+        "id": "61885c13-90f8-466d-2a09-ad7763073000",
+        "filename": "eco-friendly-web-hosting-in-canada-top-5-green-providers.jpg",
+        "url": "https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/61885c13-90f8-466d-2a09-ad7763073000/public",
+        "category": "blog",
+        "uploaded_at": "2026-02-03T13:27:07.464165Z",
+        "metadata": {
+          "type": "article_cover",
+          "article": "eco-friendly-web-hosting-in-canada-top-5-green-providers",
+          "folder": "blog"
+        }
+      },
+      {
+        "id": "df839659-4245-45c9-0072-fd55a59bb400",
+        "filename": "top-10-trends-in-canadian-cloud-hosting-insights-for-businesses.jpg",
+        "url": "https://imagedelivery.net/W0Tyu0H3jD0178dqoxnJSA/df839659-4245-45c9-0072-fd55a59bb400/public",
+        "category": "blog",
+        "uploaded_at": "2026-02-03T13:26:57.933983Z",
+        "metadata": {
+          "type": "article_cover",
+          "article": "top-10-trends-in-canadian-cloud-hosting-insights-for-businesses",
+          "folder": "blog"
+        }
+      }
+    ],
+    "logo": [],
+    "protected": [
+      "favicon.svg",
+      "favicon.ico",
+      "favicon-16x16.png",
+      "favicon-32x32.png",
+      "android-chrome-192x192.png",
+      "android-chrome-512x512.png",
+      "apple-touch-icon.png",
+      "icon-192x192.png",
+      "icon-512x512.png",
+      "site.webmanifest"
+    ]
+  }
+}

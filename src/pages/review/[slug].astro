@@ -1,0 +1,257 @@
+---
+// Enable SSR for this route
+export const prerender = false;
+
+import { createSupabaseClient } from '../../lib/supabase';
+import { stripFrontmatter, parseMarkdown } from '../../lib/markdown';
+import Layout from '../../layouts/Layout.astro';
+import C24e7ea from '../../components/shared/C24e7ea.tsx';
+import Cd220f from '../../components/shared/Cd220f.tsx';
+
+
+const { slug } = Astro.params;
+
+// DEBUG: Log request context
+console.log('[Article Route] Requested slug:', slug);
+console.log('[Article Route] Astro.locals available:', !!Astro.locals);
+console.log('[Article Route] Astro.locals.runtime available:', !!Astro.locals.runtime);
+
+// Create Supabase client with Cloudflare runtime environment
+const { client: supabase, websiteId } = createSupabaseClient(Astro.locals.runtime);
+
+// Fetch article from Supabase database
+console.log('[Article Route] Fetching article from database...');
+const { data: article, error } = await supabase
+  .from('hexlink_blog_posts')
+  .select('*')
+  .eq('website_id', websiteId)
+  .eq('slug', slug)
+  .eq('status', 'published')
+  .single();
+
+if (error || !article) {
+  console.error('[Article Route] Error fetching article:', error?.message || 'Article not found');
+  return Astro.redirect('/404');
+}
+
+console.log('[Article Route] Article fetched successfully:', article.title);
+
+// Check if we have pre-parsed HTML (preferred for performance)
+let htmlContent = article.content_html;
+
+// Fallback: If no HTML, parse markdown on-demand
+if (!htmlContent && article.content_markdown) {
+  console.log('[Article Route] Parsing markdown on-demand...');
+  const contentWithoutFrontmatter = stripFrontmatter(article.content_markdown);
+  htmlContent = parseMarkdown(contentWithoutFrontmatter);
+}
+
+// Format date
+const publishedDate = new Date(article.published_at);
+const formattedDate = publishedDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+
+// Use database values
+const data = {
+  title: article.title,
+  excerpt: article.excerpt,
+  coverImage: article.cover_image_path,
+  date: formattedDate,
+  author: {
+    name: article.author_name,
+    role: article.author_role,
+    avatar: article.author_avatar_path,
+  },
+  readTime: `${article.reading_time_minutes || 5} min read`,
+  category: article.category || 'Article',
+};
+
+// Fetch ad data if ads are provided
+const adDataMap = new Map();
+
+
+// SEO: Use meta_description if available, fallback to excerpt
+const metaDescription = article.meta_description || article.excerpt || `Read ${article.title}`;
+
+// SEO: Parse meta_keywords (stored as JSON array or comma-separated string)
+let keywords = [];
+if (article.meta_keywords) {
+  if (Array.isArray(article.meta_keywords)) {
+    keywords = article.meta_keywords;
+  } else if (typeof article.meta_keywords === 'string') {
+    try {
+      // Try parsing as JSON first
+      keywords = JSON.parse(article.meta_keywords);
+    } catch {
+      // Fallback: split by comma
+      keywords = article.meta_keywords.split(',').map(k => k.trim()).filter(k => k);
+    }
+  }
+}
+
+// Add category and author name as keywords if not already present
+if (article.category && !keywords.includes(article.category.toLowerCase())) {
+  keywords.push(article.category.toLowerCase());
+}
+if (article.author_name && !keywords.some(k => k.toLowerCase().includes(article.author_name.toLowerCase()))) {
+  keywords.push(article.author_name);
+}
+
+// Generate Article Schema.org structured data for SEO
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": article.title,
+  "description": metaDescription,
+  "image": article.cover_image_path || "",
+  "datePublished": article.published_at,
+  "dateModified": article.updated_at || article.published_at,
+  "author": {
+    "@type": "Person",
+    "name": article.author_name
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": import.meta.env.PUBLIC_SITE_NAME || "Our Site"
+  }
+};
+---
+
+<Layout 
+  title={data.title}
+  description={metaDescription}
+  keywords={keywords}
+  ogType="article"
+  schema={articleSchema}
+>
+  <C24e7ea client:load currentPath="/review" transition:persist="nav" />
+  
+  
+  <article class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      {/* Main Content Area */}
+      <div class="lg:col-span-8">
+        {/* Article Header */}
+        <header class="mb-8">
+          {/* Category Badge */}
+          <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+            {data.category}
+          </span>
+          
+          {/* Title */}
+          <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4">
+            {data.title}
+          </h1>
+          
+          {/* Excerpt */}
+          <p class="text-xl text-muted-foreground mb-6">
+            {data.excerpt}
+          </p>
+          
+          {/* Meta Information */}
+          <div class="flex items-center gap-4 text-sm text-muted-foreground">
+            {/* Author */}
+            <div class="flex items-center gap-2">
+              {data.author.avatar ? (
+                <img 
+                  src={data.author.avatar} 
+                  alt={data.author.name}
+                  class="w-10 h-10 rounded-full object-cover"
+                />
+              ) : (
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <span class="text-sm font-semibold text-primary">
+                    {data.author.name.charAt(0)}
+                  </span>
+                </div>
+              )}
+              <div>
+                <p class="font-medium text-foreground">{data.author.name}</p>
+                <p class="text-xs">{data.author.role}</p>
+              </div>
+            </div>
+            
+            {/* Date & Read Time */}
+            <div class="flex items-center gap-4">
+              <span>{data.date}</span>
+              <span>·</span>
+              <span>{data.readTime}</span>
+            </div>
+          </div>
+        </header>
+        
+        {/* Cover Image */}
+        {data.coverImage && (
+          <div class="mb-8">
+            <img 
+              src={data.coverImage} 
+              alt={data.title}
+              class="w-full h-auto rounded-xl object-cover"
+            />
+          </div>
+        )}
+        
+        {/* Article Content */}
+        <div 
+          class="article-content prose prose-lg dark:prose-invert max-w-none
+                 prose-headings:font-bold prose-headings:text-foreground
+                 prose-p:text-muted-foreground prose-p:leading-relaxed
+                 prose-a:text-primary prose-a:no-underline hover:prose-a:underline
+                 prose-strong:text-foreground prose-strong:font-semibold
+                 prose-code:text-primary prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:rounded
+                 prose-pre:bg-muted prose-pre:border prose-pre:border-border
+                 prose-img:rounded-lg prose-img:shadow-lg
+                 prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-4 prose-blockquote:italic
+                 prose-ul:list-disc prose-ol:list-decimal
+                 prose-li:text-muted-foreground"
+          set:html={htmlContent}
+        />
+        
+      </div>
+      
+      {/* Sidebar */}
+      <aside class="lg:col-span-4">
+        <div class="sticky top-24 space-y-8">
+          
+          
+          {/* Share Section (optional) */}
+          <div class="bg-card border border-border rounded-lg p-6">
+            <h3 class="text-lg font-bold mb-4">Share this article</h3>
+            <div class="flex gap-3">
+              <a 
+                href={`https://twitter.com/intent/tweet?url=${Astro.url}&text=${data.title}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 bg-secondary hover:bg-secondary/80 rounded-lg text-sm transition"
+              >
+                Twitter
+              </a>
+              <a 
+                href={`https://www.facebook.com/sharer/sharer.php?u=${Astro.url}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 bg-secondary hover:bg-secondary/80 rounded-lg text-sm transition"
+              >
+                Facebook
+              </a>
+              <a 
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${Astro.url}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 bg-secondary hover:bg-secondary/80 rounded-lg text-sm transition"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+  
+  
+  <Cd220f client:load transition:persist="footer" />
+</Layout>
